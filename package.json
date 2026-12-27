@@ -1,0 +1,64 @@
+{
+  "name": "signal-orb-voice-studio",
+  "version": "1.0.0",
+  "author": "Meg <meg@local>",
+  "homepage": "https://github.com/MEGZE-0/aura-voice-studio",
+  "description": "Local Arabic & English Emotion-Aware Voice Assistant Desktop App with SignalOrb",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "electron:dev": "concurrently \"vite\" \"wait-on http://127.0.0.1:5173 && electron .\"",
+    "electron:start": "vite build && electron .",
+    "pack:linux": "vite build && electron-builder --linux AppImage",
+    "pack:win": "vite build && electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.local.aura.voicestudio",
+    "productName": "AURA Voice Studio",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "MEGZE-0",
+        "repo": "aura-voice-studio"
+      }
+    ],
+    "directories": {
+      "output": "release-aura"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*"
+    ],
+    "linux": {
+      "target": [
+        "deb",
+        "dir"
+      ],
+      "icon": "build/icon.png",
+      "executableArgs": [
+        "--no-sandbox"
+      ],
+      "category": "Utility"
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "portable",
+        "nsis"
+      ]
+    }
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11",
+    "lucide-react": "^0.469.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^34.0.0",
+    "electron-builder": "^25.1.8",
+    "vite": "^6.0.0"
+  }
+}
